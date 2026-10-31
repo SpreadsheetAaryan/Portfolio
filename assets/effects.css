@@ -287,3 +287,7 @@ html { scroll-padding-top: 5.5rem; overflow-x: clip; }
 @media (pointer: coarse) and (min-width: 681px) {
   .grid-demo__board { --rx: 40deg; }
 }
+
+/* The flagship demo is interactive: keep it still under the pointer. */
+.feature--flagship:hover .feature__art svg { transform: none; }
+.feature--flagship:hover { transform: translateY(-0.125rem); }

@@ -84,7 +84,7 @@
   const body = document.getElementById('study-body');
   const kicker = document.getElementById('study-kicker');
   const closeBtn = document.getElementById('study-close');
-  const KICKERS = { corro: 'Case study', assistant: 'Case study', drone: 'Case study', dlf: 'Case study' };
+  const KICKERS = { tactile: 'Case study', corro: 'Case study', assistant: 'Case study', drone: 'Case study', dlf: 'Case study' };
   let opener = null;
   let pushedEntry = false; // true when this page added the #hash entry we're showing
   let fromDeepLink = false;
@@ -120,7 +120,7 @@
 
   const closeStudy = ({ fromHistory = false } = {}) => {
     if (!dialog.open) return;
-    if (!fromHistory && /^#(corro|assistant|drone|dlf)$/.test(location.hash)) {
+    if (!fromHistory && /^#(tactile|corro|assistant|drone|dlf)$/.test(location.hash)) {
       if (pushedEntry) history.back(); // popstate will call closeStudy again; dialog is already closing
       else history.replaceState(null, '', location.pathname + location.search);
     }

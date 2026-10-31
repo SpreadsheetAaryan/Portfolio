@@ -99,10 +99,94 @@
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="section__head">
         <h2 id="projects-title">Projects</h2>
-        <p class="section__sub">The four I'd most like to talk about. Each one opens a short case study.</p>
+        <p class="section__sub">The five I'd most like to talk about. Each one opens a short case study.</p>
       </div>
 
       <ol class="featured">
+        <li class="feature feature--flagship" data-project="tactile">
+          <figure class="feature__art tf" id="tf-demo" aria-label="Animated illustration: a gripper lifts a cube while fingertip force is written as text for the reward model">
+            <div class="tf__bar">
+              <p class="tf__kicker">How it works <span>· illustration, not real data</span></p>
+              <div class="tf__seg" role="group" aria-label="Choose a grasp">
+                <button type="button" data-tf="firm" aria-pressed="true">Firm grasp</button>
+                <button type="button" data-tf="slip" aria-pressed="false">Slipping grasp</button>
+              </div>
+            </div>
+            <div class="tf__stage">
+              <div class="tf__panel">
+                <p class="tf__label"><span>1</span> Camera</p>
+                <svg class="tf__cam" viewBox="0 0 200 170" aria-hidden="true">
+                  <path class="tf-table" d="M8 150h184"/>
+                  <g id="tf-cube"><rect class="tf-cube" x="82" y="114" width="36" height="36" rx="4"/></g>
+                  <g id="tf-hand">
+                    <rect class="tf-wrist" x="78" y="-60" width="44" height="74" rx="6"/>
+                    <rect class="tf-wrist" x="58" y="10" width="84" height="12" rx="4"/>
+                    <g id="tf-fl"><rect class="tf-finger" x="58" y="20" width="10" height="44" rx="3"/><rect class="tf-pad" id="tf-pl" x="66" y="40" width="4" height="20" rx="2"/></g>
+                    <g id="tf-fr"><rect class="tf-finger" x="132" y="20" width="10" height="44" rx="3"/><rect class="tf-pad" id="tf-pr" x="130" y="40" width="4" height="20" rx="2"/></g>
+                  </g>
+                </svg>
+                <p class="tf__note" id="tf-cam-note">Approaching</p>
+              </div>
+              <div class="tf__panel">
+                <p class="tf__label"><span>2</span> Fingertip force</p>
+                <svg class="tf__plot" viewBox="0 0 240 170" aria-hidden="true">
+                  <path class="tf-grid" d="M28 20h204M28 70h204M28 120h204"/>
+                  <path class="tf-thresh" d="M28 145h204"/>
+                  <text class="tf-axis" x="22" y="24" text-anchor="end">2</text>
+                  <text class="tf-axis" x="22" y="74" text-anchor="end">1</text>
+                  <text class="tf-axis" x="22" y="124" text-anchor="end">0</text>
+                  <text class="tf-axis tf-axis--l" x="232" y="160" text-anchor="end">time →</text>
+                  <path class="tf-area" id="tf-area" d=""/>
+                  <path class="tf-line" id="tf-line" d=""/>
+                  <circle class="tf-head" id="tf-head" r="4" cx="28" cy="120"/>
+                  <g id="tf-flag" class="tf-flag"><path d="M0 6v22"/><rect x="-46" y="28" width="92" height="18" rx="9"/><text y="41" text-anchor="middle">grip weakening</text></g>
+                </svg>
+                <p class="tf__note">0 = free space, 1 = typical grasp</p>
+              </div>
+              <div class="tf__panel tf__panel--wide">
+                <p class="tf__label"><span>3</span> Force as text → FLORA-Rewarder</p>
+                <pre class="tf__prompt" id="tf-prompt"></pre>
+                <div class="tf__scores">
+                  <div class="tf__score"><span>Video only</span><i><b id="tf-sv"></b></i><strong id="tf-sv-n">–</strong></div>
+                  <div class="tf__score tf__score--hi"><span>Video + force</span><i><b id="tf-st"></b></i><strong id="tf-st-n">–</strong></div>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <div class="feature__body">
+            <div class="tf__copy">
+              <p class="badge">Research paper · Triton Droids, UC San Diego</p>
+              <h3 class="feature__title">Tactile FLORA</h3>
+              <p class="feature__line">Video reward models judge a robot grasp from the camera, but whether the grasp held is decided at the fingertips. We gave NVIDIA's FLORA-Rewarder (Qwen3.5-27B) a sense of touch by writing fingertip force into its prompt as text, then fine-tuned it with LoRA.</p>
+              <ul class="feature__points">
+                <li>79.3% accuracy and 0.873 AUROC on 251 clips of 32 unseen objects, vs 66.5% / 0.600 for the released model</li>
+                <li>Zero-shot on a Baxter robot with home-built force-sensing fingertips, success ranking went from below chance to perfect</li>
+              </ul>
+              <ul class="tags" aria-label="Built with"><li>Python</li><li>PyTorch</li><li>LoRA / PEFT</li><li>ROS</li><li>Teensy</li><li>Slurm</li></ul>
+              <div class="feature__actions">
+                <button class="btn btn--small" type="button" data-open="tactile" aria-label="Read case study: Tactile FLORA">Read case study</button>
+                <a class="text-link" href="https://github.com/ogershony/tactile-flora/blob/main/writeup/paper/main.pdf" target="_blank" rel="noopener" aria-label="Tactile FLORA paper (PDF)">Paper</a>
+                <a class="text-link" href="https://github.com/ogershony/tactile-flora" target="_blank" rel="noopener" aria-label="Tactile FLORA code on GitHub">Code</a>
+              </div>
+            </div>
+            <div class="tf__results" aria-label="Results: AUROC, higher is better">
+              <p class="tf__rhead">AUROC <span>(ranking successes above failures; 0.5 = chance)</span></p>
+              <div class="tf__rgroup">
+                <p>HRDexDB · 251 held-out clips</p>
+                <div class="tf__rbar" style="--v:.600"><em>Released FLORA</em><i></i><strong>0.600</strong></div>
+                <div class="tf__rbar" style="--v:.830"><em>Fine-tuned, video only</em><i></i><strong>0.830</strong></div>
+                <div class="tf__rbar tf__rbar--hi" style="--v:.873"><em>Fine-tuned + force</em><i></i><strong>0.873</strong></div>
+              </div>
+              <div class="tf__rgroup">
+                <p>Baxter robot · 10 live rollouts, zero-shot</p>
+                <div class="tf__rbar" style="--v:.375"><em>Released FLORA</em><i></i><strong>0.375</strong></div>
+                <div class="tf__rbar" style="--v:.313"><em>Fine-tuned, video only</em><i></i><strong>0.313</strong></div>
+                <div class="tf__rbar tf__rbar--hi" style="--v:1"><em>Fine-tuned + force</em><i></i><strong>1.000</strong></div>
+              </div>
+            </div>
+          </div>
+        </li>
+
         <li class="feature" data-project="corro">
           <div class="feature__art" aria-hidden="true">
             <svg viewBox="0 0 320 200">
@@ -362,6 +446,31 @@
     <div class="study__body" id="study-body"></div>
   </dialog>
 
+  <template id="tpl-tactile">
+    <h2 id="study-title">Tactile FLORA</h2>
+    <p class="study__lede">Fingertip force as text, so a video reward model can tell a held grasp from a slipping one. Research with Triton Droids at UC San Diego; paper by Oren Gershony, Aaryan Patel, Kenan Blair and Parth Trivedi.</p>
+    <h3>The problem</h3>
+    <p>Robot learning increasingly leans on reward models that watch a video and score whether the task succeeded. They rank rollouts and filter demonstrations. But a grasp is decided at the fingertips, hidden by the hand itself. From a head camera, a gripper lifting an object and a gripper lifting nothing can look the same.</p>
+    <h3>What we built</h3>
+    <p>We added a force channel to NVIDIA's FLORA-Rewarder, a Qwen3.5-27B video reward model, without changing its architecture. The force stream is resampled to the video frames, normalized so 0 is free space and 1 is a typical grasp, and written as one short line per frame with a summary line on top. That block goes into the prompt after the video, and the model is fine-tuned with LoRA on 350 labelled grasp clips. To test it on a second robot, the team built force-sensing fingertips for a Rethink Baxter: four FSR pads read by a Teensy 4.0 at 200 Hz, stamped onto the robot clock by a ROS node.</p>
+    <h3>Decisions that mattered</h3>
+    <ul>
+      <li><strong>Text, not a new encoder.</strong> Learned force encoders are opaque and need lots of data. Text keeps the released weights, prompts and answer format, and anyone can read exactly what the model saw.</li>
+      <li><strong>A matched control.</strong> The baseline isn't just the released model. A second fine-tune on the same clips and settings, with the force block left out, isolates what force adds.</li>
+      <li><strong>Ablations that test the claim.</strong> Shuffling force between clips removes the gain (p = 0.009). Blanking the video leaves only force's own moderate signal (AUROC 0.775). The model reads both.</li>
+      <li><strong>Fix the representation, not the model.</strong> The first force rendering gave no gain. An audit of the block the model actually read showed it was nearly uninformative. Correcting the representation produced the result.</li>
+    </ul>
+    <h3>Results</h3>
+    <div class="stats">
+      <div><strong>0.873</strong><span>AUROC on 251 held-out clips over 32 unseen objects (released model: 0.600)</span></div>
+      <div><strong>+0.043</strong><span>AUROC over the matched video-only fine-tune, 95% CI +0.001 to +0.080</span></div>
+      <div><strong>79.3%</strong><span>accuracy, vs 76.5% video-only and 66.5% released</span></div>
+      <div><strong>0.31 → 1.0</strong><span>AUROC on 10 live Baxter rollouts, zero-shot</span></div>
+    </div>
+    <p class="muted-note">The Baxter test has only 10 rollouts with 2 successes, so read it as a strong sign, not a final number.</p>
+    <p class="study__links"><a class="btn btn--small" href="https://github.com/ogershony/tactile-flora/blob/main/writeup/paper/main.pdf" target="_blank" rel="noopener">Read the paper</a> <a class="btn btn--small btn--ghost" href="https://github.com/ogershony/tactile-flora" target="_blank" rel="noopener">View code on GitHub</a></p>
+  </template>
+
   <template id="tpl-corro">
     <h2 id="study-title">Corro</h2>
     <p class="study__lede">A personal-injury case file, checked against itself. Built in a weekend with one teammate; I was lead developer.</p>
@@ -445,5 +554,6 @@
 
   <script src="assets/main.js" defer></script>
   <script src="assets/effects.js" defer></script>
+  <script src="assets/tactile.js" defer></script>
 </body>
 </html>
